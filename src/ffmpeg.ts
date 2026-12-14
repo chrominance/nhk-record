@@ -217,19 +217,19 @@ const getFfmpegBoundaryDetectionArguments = (
         '[vy0]crop=w=960:h=540:x=0:y=0[cvy]',
         '[cvy]split=outputs=6[cvy0][cvy1][cvy2][cvy3][cvy4][cvy5]',
         // Detect black frames with logo
-        '[cvy0][by]blend=difference,blackframe=99',
+        '[cvy0][by]blend=difference,blackframe=95',
         // Detect white frames with logo
-        '[cvy1][wy]blend=difference,blackframe=99:50',
+        '[cvy1][wy]blend=difference,blackframe=95:50',
         // Detect white frames with logo and border
-        '[cvy2][wby]blend=difference,blackframe=99:50',
+        '[cvy2][wby]blend=difference,blackframe=95:50',
         // Detect black frames with logo and AI Subtitle text
-        '[cvy3][bay]blend=difference,blackframe=99',
+        '[cvy3][bay]blend=difference,blackframe=95',
         // Detect black frames with no logo, with AI Subtitle text
-        '[cvy4][bnlay]blend=difference,blackframe=99',
+        '[cvy4][bnlay]blend=difference,blackframe=95',
         // Detect black frames with no logo
-        '[cvy5]blackframe=99',
+        '[cvy5]blackframe=95',
         // Detect Newsline intro
-        '[vy1][nly]blend=difference,blackframe=99',
+        '[vy1][nly]blend=difference,blackframe=95',
         // Detect silences greater than MINIMUM_BOUNDARY_SILENCE_SECONDS
         `[0:a]silencedetect=n=-50dB:d=${MINIMUM_BOUNDARY_SILENCE_SECONDS}`
       ].join(';')
