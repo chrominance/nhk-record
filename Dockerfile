@@ -1,4 +1,4 @@
-FROM jrottenberg/ffmpeg:8.0-alpine320 AS base
+FROM jrottenberg/ffmpeg:9-alpine AS base
 
 ENV NODE_VERSION 20.11.1 
 
